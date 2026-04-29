@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conteúdo Exclusivo | +18</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // Configurações fáceis de editar
+        const CONFIGURACOES = {
+            IDADE_PERMITIDA: 18,
+            VALOR_CONTEUDO: "R$ 29,90",
+            CHAVE_PIX: "sua-chave-pix@exemplo.com", // ALTERE AQUI
+            NOME_TITULAR: "Seu Nome Completo",
+            DESCRICAO_CONTEUDO: "Conteúdo exclusivo e de alta qualidade, disponível apenas para assinantes.",
+            TERMOS_USO: "Acesso permitido apenas para maiores de 18 anos. Todo o conteúdo é protegido por direitos autorais."
+        };
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escuro: '#121212',
+                        primario: '#9D4EDD',
+                        secundario: '#5A189A',
+                        claro: '#F8F9FA'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .conteudo-texto {
+                @apply text-gray-300 leading-relaxed;
+            }
+            .botao-padrao {
+                @apply px-6 py-3 rounded-lg font-medium transition-all duration-300;
+            }
+        }
+    </style>
+</head>
+<body class="bg-escuro text-claro min-h-screen">
+    <!-- Tela de verificação de idade -->
+    <div id="telaIdade" class="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+        <div class="bg-gray-900 rounded-xl p-8 max-w-md w-full text-center">
+            <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-primario mb-4">AVISO IMPORTANTE</h2>
+            <p class="conteudo-texto mb-6">
+                Este site contém conteúdo destinado exclusivamente para maiores de ${CONFIGURACOES.IDADE_PERMITIDA} anos.
+                Ao acessar, você confirma que atende ao requisito de idade e aceita os termos de uso.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="acessarSite()" class="botao-padrao bg-primario hover:bg-secundario">Tenho mais de 18 anos</button>
+                <button onclick="sairSite()" class="botao-padrao bg-gray-700 hover:bg-gray-600">Não tenho 18 anos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="bg-gray-900/80 backdrop-blur-sm sticky top-0 z-40 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-primario">Conteúdo Exclusivo</h1>
+            <div class="flex items-center gap-3">
+                <button id="botaoLogin" class="text-sm hover:text-primario transition-colors">
+                    <i class="fa fa-user mr-1"></i> Entrar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <!-- Página Inicial -->
+        <section class="mb-16">
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h2 class="text-[clamp(1.8rem,4vw,2.8rem)] font-bold mb-4">Acesso ao Conteúdo Completo</h2>
+                    <p class="conteudo-texto mb-6">${CONFIGURACOES.DESCRICAO_CONTEUDO}</p>
+                    <p class="text-2xl font-semibold text-primario mb-6">${CONFIGURACOES.VALOR_CONTEUDO}</p>
+                    <button onclick="abrirPagamento()" class="botao-padrao bg-primario hover:bg-secundario text-lg">
+                        <i class="fa fa-shopping-cart mr-2"></i> Comprar Agora
+                    </button>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-xl border border-gray-700">
+                    <img src="https://picsum.photos/id/0/800/500" alt="Prévia do conteúdo" class="w-full h-auto">
+                </div>
+            </div>
+        </section>
+
+        <!-- Apresentação do Conteúdo -->
+        <section class="mb-16">
+            <h3 class="text-[clamp(1.3rem,3vw,1.8rem)] font-bold mb-6 border-l-4 border-primario pl-3">O que você terá acesso</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-gray-900 p-4 rounded-lg border border-gray-800 hover:border-primario transition-colors">
+                    <img src="https://picsum.photos/id/1/400/300" alt="Prévia 1" class="w-full h-48 object-cover rounded mb-3">
+                    <p class="conteudo-texto">Material organizado e de alta definição</p>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg border border-gray-800 hover:border-primario transition-colors">
+                    <img src="https://picsum.photos/id/2/400/300" alt="Prévia 2" class="w-full h-48 object-cover rounded mb-3">
+                    <p class="conteudo-texto">Acesso imediato após confirmação</p>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg border border-gray-800 hover:border-primario transition-colors">
+                    <img src="https://picsum.photos/id/3/400/300" alt="Prévia 3" class="w-full h-48 object-cover rounded mb-3">
+                    <p class="conteudo-texto">Conteúdo atualizado periodicamente</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pagamentos Recentes -->
+        <section class="mb-16">
+            <h3 class="text-[clamp(1.3rem,3vw,1.8rem)] font-bold mb-6 border-l-4 border-primario pl-3">Pagamentos Recentes</h3>
+            <div id="listaPagamentos" class="bg-gray-900 rounded-lg p-4 border border-gray-800">
+                <p class="text-gray-400 text-center">Nenhum pagamento registrado ainda</p>
+            </div>
+        </section>
+
+        <!-- Área de Login -->
+        <section id="areaLogin" class="hidden mb-16 max-w-md mx-auto bg-gray-900 rounded-xl p-6 border border-gray-800">
+            <h3 class="text-xl font-bold mb-4 text-center">Acesso para Usuários</h3>
+            <form class="space-y-4">
+                <div>
+                    <label class="block text-sm mb-1">E-mail</label>
+                    <input type="email" class="w-full p-3 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:border-primario">
+                </div>
+                <div>
+                    <label class="block text-sm mb-1">Senha</label>
+                    <input type="password" class="w-full p-3 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:border-primario">
+                </div>
+                <button type="submit" class="w-full botao-padrao bg-primario hover:bg-secundario">Entrar</button>
+            </form>
+        </section>
+
+        <!-- Área de Pagamento -->
+        <section id="areaPagamento" class="hidden mb-16 max-w-lg mx-auto bg-gray-900 rounded-xl p-6 border border-gray-800">
+            <h3 class="text-xl font-bold mb-4 text-center">Pagamento via PIX</h3>
+            <div class="mb-6 text-center">
+                <p class="conteudo-texto mb-2">Valor a pagar: <strong class="text-primario text-lg">${CONFIGURACOES.VALOR_CONTEUDO}</strong></p>
+                <p class="conteudo-texto mb-2">Chave PIX: <span id="chavePix" class="font-mono bg-gray-800 px-2 py-1 rounded">${CONFIGURACOES.CHAVE_PIX}</span></p>
+                <p class="conteudo-texto">Titular: ${CONFIGURACOES.NOME_TITULAR}</p>
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm mb-2">Seu nome para confirmação</label>
+                <input type="text" id="nomeComprador" placeholder="Digite seu nome completo" class="w-full p-3 rounded bg-gray-800 border border-gray-700 focus:outline-none focus:border-primario">
+            </div>
+            <button onclick="confirmarPagamento()" class="w-full botao-padrao bg-green-600 hover:bg-green-700">Confirmar Pagamento Realizado</button>
+        </section>
+
+        <!-- Confirmação de Pagamento -->
+        <section id="confirmacaoPagamento" class="hidden mb-16 max-w-lg mx-auto bg-gray-900 rounded-xl p-6 border border-green-600">
+            <div class="text-center">
+                <i class="fa fa-check-circle text-green-500 text-5xl mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Pagamento Confirmado!</h3>
+                <p class="conteudo-texto mb-4">Obrigado pela compra. Seu acesso será liberado em até 15 minutos após a validação.</p>
+                <a href="#" class="botao-padrao bg-primario hover:bg-secundario">Acessar conteúdo</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 py-6 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center text-sm text-gray-400">
+            <p>${CONFIGURACOES.TERMOS_USO}</p>
+            <p class="mt-2">© 2025 Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Controle de exibição das telas
+        function acessarSite() {
+            document.getElementById('telaIdade').style.display = 'none';
+        }
+
+        function sairSite() {
+            window.location.href = 'https://www.google.com';
+        }
+
+        function abrirPagamento() {
+            document.getElementById('areaPagamento').classList.remove('hidden');
+            document.getElementById('confirmacaoPagamento').classList.add('hidden');
+            window.scrollTo(0, document.getElementById('areaPagamento').offsetTop);
+        }
+
+        document.getElementById('botaoLogin').addEventListener('click', () => {
+            const areaLogin = document.getElementById('areaLogin');
+            areaLogin.classList.toggle('hidden');
+            if(!areaLogin.classList.contains('hidden')) {
+                window.scrollTo(0, areaLogin.offsetTop);
+            }
+        });
+
+        // Sistema de confirmação e registro de pagamentos
+        let listaPagamentos = JSON.parse(localStorage.getItem('pagamentos')) || [];
+
+        function atualizarListaPagamentos() {
+            const container = document.getElementById('listaPagamentos');
+            if(listaPagamentos.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center">Nenhum pagamento registrado ainda</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            listaPagamentos.forEach(pagamento => {
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center py-2 border-b border-gray-800 last:border-0';
+                item.innerHTML = `
+                    <span><i class="fa fa-check text-green-500 mr-2"></i> ${pagamento.nome}</span>
+                    <span class="text-sm text-gray-400">${pagamento.data}</span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function confirmarPagamento() {
+            const nome = document.getElementById('nomeComprador').value.trim();
+            if(!nome) {
+                alert('Por favor, digite seu nome para confirmação');
+                return;
+            }
+
+            // Simulação de validação
+            const novoPagamento = {
+                nome: nome,
+                data: new Date().toLocaleDateString('pt-BR')
+            };
+
+            listaPagamentos.unshift(novoPagamento);
+            localStorage.setItem('pagamentos', JSON.stringify(listaPagamentos));
+
+            // Atualiza telas
+            atualizarListaPagamentos();
+            document.getElementById('areaPagamento').classList.add('hidden');
+            document.getElementById('confirmacaoPagamento').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // Inicialização
+        atualizarListaPagamentos();
+    </script>
+</body>
+</html>
